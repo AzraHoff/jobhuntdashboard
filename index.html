@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Hunt Assistant</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --teal:#1A6B5A;--teal-light:#E1F5EE;--teal-dark:#0F6E56;
+    --purple-light:#EEEDFE;--purple-dark:#3C3489;
+    --amber-light:#FAEEDA;--amber-dark:#633806;
+    --green-light:#EAF3DE;--green-dark:#27500A;
+    --red-light:#FCEBEB;--red-dark:#791F1F;
+    --blue-light:#E6F1FB;--blue-dark:#0C447C;
+    --coral-light:#FAECE7;--coral-dark:#712B13;
+    --bg:#F8F7F4;--surface:#FFFFFF;--border:#E5E3DC;--border2:#D0CEC5;
+    --text:#1A1A1A;--text2:#555550;--text3:#888780;
+    --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  }
+  body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;min-height:100vh}
+  .container{max-width:760px;margin:0 auto;padding:24px 20px 60px}
+  .header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+  .header-left h1{font-size:18px;font-weight:600;color:var(--text)}
+  .header-left p{font-size:12px;color:var(--text3);margin-top:3px}
+  .btn{font-size:12px;padding:6px 14px;border:1px solid var(--border2);border-radius:7px;background:var(--surface);cursor:pointer;color:var(--text);font-family:var(--font);transition:background .15s}
+  .btn:hover{background:var(--bg)}
+  .banner{border-radius:9px;padding:11px 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .banner-amber{background:var(--amber-light);color:var(--amber-dark)}
+  .banner-green{background:var(--green-light);color:var(--green-dark)}
+  .banner-red{background:var(--red-light);color:var(--red-dark)}
+  .banner span{font-size:12px;line-height:1.5;flex:1}
+  .banner-btn{font-size:11px;padding:5px 13px;border:none;border-radius:6px;cursor:pointer;font-family:var(--font);white-space:nowrap;flex-shrink:0}
+  .banner-btn-amber{background:var(--amber-dark);color:#fff}
+  .banner-btn-amber:hover{background:#7a4508}
+  .banner-btn-amber:disabled{opacity:.6;cursor:default}
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
+  .metric{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:12px 13px}
+  .metric-label{font-size:11px;color:var(--text3);margin-bottom:4px}
+  .metric-value{font-size:22px;font-weight:600;color:var(--text)}
+  .metric-sub{font-size:11px;color:var(--text3);margin-top:2px}
+  .tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:16px}
+  .tab{font-size:13px;padding:8px 16px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--text3);transition:color .15s}
+  .tab.active{color:var(--text);border-bottom-color:var(--teal);font-weight:500}
+  .tab:hover:not(.active){color:var(--text2)}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:9px;transition:border-color .15s}
+  .card:hover{border-color:var(--border2)}
+  .card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+  .card-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
+  .card-sub{font-size:12px;color:var(--text2)}
+  .card-meta{font-size:11px;color:var(--text3);margin-top:2px}
+  .card-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;padding-left:12px}
+  .fit-score{font-size:13px;font-weight:600}
+  .fit-bar-bg{width:56px;height:3px;background:var(--border);border-radius:2px}
+  .fit-bar{height:3px;border-radius:2px}
+  .pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:10px;font-weight:500}
+  .tag{font-size:11px;padding:2px 8px;border-radius:7px;border:1px solid var(--border);color:var(--text2);display:inline-block}
+  .tags{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .status-select{font-size:11px;padding:3px 8px;border-radius:8px;font-weight:500;cursor:pointer;border:none;outline:none;font-family:var(--font)}
+  .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin-top:10px}
+  .info-cell{background:var(--bg);border-radius:7px;padding:7px 9px}
+  .info-label{font-size:10px;color:var(--text3);margin-bottom:2px;text-transform:uppercase;letter-spacing:.03em}
+  .info-value{font-size:12px;color:var(--text);line-height:1.4}
+  .card-notes{font-size:11px;color:var(--text2);font-style:italic;line-height:1.55;margin-top:8px}
+  .blanks-badge{background:var(--amber-light);color:var(--amber-dark)}
+  .empty{color:var(--text3);font-size:13px;padding:2rem 0;text-align:center}
+  .loading{display:flex;align-items:center;justify-content:center;height:200px;flex-direction:column;gap:12px}
+  .spinner{width:24px;height:24px;border:2px solid var(--border2);border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1A1A1A;color:#fff;font-size:12px;padding:9px 18px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:9999;white-space:nowrap}
+  .toast.show{opacity:1}
+  a.tag{text-decoration:none;cursor:pointer}
+  a.tag:hover{background:var(--bg)}
+  @media(max-width:520px){.metrics{grid-template-columns:repeat(2,1fr)}.tab{padding:8px 10px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="header-left">
+      <h1>Job Hunt Assistant</h1>
+      <p id="sync-status">Connecting...</p>
+    </div>
+    <button class="btn" onclick="load(true)">Refresh</button>
+  </div>
+  <div id="banner-area"></div>
+  <div class="metrics">
+    <div class="metric"><div class="metric-label">Roles tracked</div><div class="metric-value" id="m-total">—</div><div class="metric-sub">total</div></div>
+    <div class="metric"><div class="metric-label">Strong matches</div><div class="metric-value" id="m-strong">—</div><div class="metric-sub">80%+ fit</div></div>
+    <div class="metric"><div class="metric-label">Active</div><div class="metric-value" id="m-active">—</div><div class="metric-sub">in pipeline</div></div>
+    <div class="metric"><div class="metric-label">Interviews</div><div class="metric-value" id="m-interviews">—</div><div class="metric-sub">logged</div></div>
+  </div>
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('pipeline',this)">Job Pipeline</div>
+    <div class="tab" onclick="switchTab('interviews',this)">Interview Log</div>
+    <div class="tab" onclick="switchTab('contacts',this)">Contacts</div>
+  </div>
+  <div id="tab-pipeline"></div>
+  <div id="tab-interviews" style="display:none"></div>
+  <div id="tab-contacts" style="display:none"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbyfzW8prhGNjgb2ySr3zwB1W9iFeF1FjyXAepr7EYKGKkki1K5t1vtsm25MPY0CHU0v/exec';
+const STATUS_OPTS=['Tracking','Applied','Recruiter screen','Hiring manager','Panel','Skills assessment','Exec / final round','Offer received','Rejected','Withdrawn'];
+const SC={'Tracking':{bg:'#F1EFE8',c:'#444441'},'Applied':{bg:'#E6F1FB',c:'#0C447C'},'Recruiter screen':{bg:'#FAECE7',c:'#712B13'},'Hiring manager':{bg:'#EEEDFE',c:'#3C3489'},'Panel':{bg:'#FAEEDA',c:'#633806'},'Skills assessment':{bg:'#FAEEDA',c:'#633806'},'Exec / final round':{bg:'#EAF3DE',c:'#27500A'},'Offer received':{bg:'#EAF3DE',c:'#27500A'},'Rejected':{bg:'#FCEBEB',c:'#791F1F'},'Withdrawn':{bg:'#F1EFE8',c:'#888780'}};
+const JOB001=['JOB-001','Ox Security','Account Executive — Nordic Region','Series B','AppSec / ASPM','Full-cycle AE','Nordic (Sweden / Norway)','LinkedIn','https://www.linkedin.com/jobs/view/4413114171/','16/05/2026','£65-70K base / £130K OTE','93%','Nordic territory + AppSec native + founding EMEA motion','Recruiter screen','16/05/2026','16/05/2026','CV_OxSecurity_v2','Y','Y','Recruiter screen call — prep pack complete','19/05/2026','Bar Rubinstein','£65-70K base / £130K OTE. Open at £68-70K. Do not volunteer flexibility first.','Active','93% fit. Lead with Nordic pipeline build. Comp anchor £68-70K / £130K OTE. Call Monday 19 May.'];
+const INT_ROW=['JOB-001','Ox Security','Recruiter screen','19/05/2026','15','Video','Bar Rubinstein','Global Talent Acquisition Partner','https://www.linkedin.com/in/bar-rubinstein-506b69225/','Tel Aviv-based. 7 months at Ox. EMEA hiring centrally. Checks: Nordic experience, AppSec, AE evidence, comp alignment, startup comfort.','Y','','','','','','N','','N','Pending','15-min video. Lead with Nordic pipeline first. Comp anchor £68-70K.'];
+const CON_ROW=['CON-001','Ox Security','Bar Rubinstein','Global Talent Acquisition Partner','Talent','Recruiter','JOB-001','https://www.linkedin.com/in/bar-rubinstein-506b69225/','','Global TA Partner, Ox Security. Tel Aviv-based. 7 months at company. EMEA hiring centrally.','Ox Security','','','Direct candidates who make notes easy. Checks: Nordic, AppSec, AE evidence, comp, startup comfort.','16/05/2026','Email','Booked Monday 19 May recruiter screen. 15 mins video.'];
+let appData=null;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+async function api(params){const url=new URL(SCRIPT_URL);Object.entries(params).forEach(([k,v])=>url.searchParams.set(k,typeof v==='object'?JSON.stringify(v):String(v)));const res=await fetch(url.toString());const text=await res.text();try{return JSON.parse(text);}catch{return{status:'error',message:'Invalid response'};}}
+async function load(quiet=false){
+  if(!quiet){document.getElementById('tab-pipeline').innerHTML='<div class="loading"><div class="spinner"></div><span style="font-size:12px;color:#888">Connecting to your tracker...</span></div>';}
+  else{document.getElementById('sync-status').textContent='Syncing...';}
+  try{const r=await api({action:'read_all'});if(r.status==='ok'){appData=r;const now=new Date();document.getElementById('sync-status').textContent=`Synced ${now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}`;render();}else{showErr(r.message||'Could not read sheet');}}
+  catch(e){showErr('Cannot connect. Check the Apps Script is deployed correctly.');}
+}
+function showErr(msg){document.getElementById('banner-area').innerHTML=`<div class="banner banner-red"><span>${msg}</span></div>`;document.getElementById('sync-status').textContent='Connection failed';}
+function fitColor(s){const n=parseInt(s);return n>=80?'#0F6E56':n>=60?'#854F0B':'#791F1F';}
+function blanksIn(row){return row.filter(c=>c===''||c===null||c===undefined).length;}
+function render(){
+  const pipeRows=(appData.pipeline||[]).slice(1).filter(r=>r[0]);
+  const intRows=(appData.interviews||[]).slice(1).filter(r=>r[0]);
+  const conRows=(appData.contacts||[]).slice(1).filter(r=>r[1]);
+  document.getElementById('m-total').textContent=pipeRows.length;
+  document.getElementById('m-strong').textContent=pipeRows.filter(r=>parseInt(r[11])>=80).length;
+  document.getElementById('m-active').textContent=pipeRows.filter(r=>r[13]&&!['Tracking','Rejected','Withdrawn','Offer received'].includes(r[13])).length;
+  document.getElementById('m-interviews').textContent=intRows.length;
+  const totalBlanks=pipeRows[0]?blanksIn(pipeRows[0]):0;
+  const ba=document.getElementById('banner-area');
+  if(totalBlanks>0){ba.innerHTML=`<div class="banner banner-amber" id="fill-banner"><span id="fill-msg">${totalBlanks} blank field${totalBlanks>1?'s':''} in JOB-001 (Ox Security) — ready to fill</span><button class="banner-btn banner-btn-amber" id="fill-btn" onclick="fillBlanks()">Fill all blanks</button></div>`;}
+  else{ba.innerHTML='';}
+  let pH='';
+  if(pipeRows.length===0){pH='<div class="empty">No roles tracked yet.</div>';}
+  else{pipeRows.forEach((row,ri)=>{const st=row[13]||'';const s=SC[st]||SC['Tracking'];const fit=row[11]||'';const rb=blanksIn(row);const opts=STATUS_OPTS.map(o=>`<option value="${o}"${o===st?' selected':''}>${o}</option>`).join('');pH+=`<div class="card"><div class="card-header"><div style="flex:1;min-width:0;padding-right:12px"><div class="card-title">${row[1]||''}</div><div class="card-sub">${row[2]||''}</div><div class="card-meta">${row[3]||''}${row[6]?' · '+row[6]:''}</div></div><div class="card-right"><span class="fit-score" style="color:${fitColor(fit)}">${fit}</span><div class="fit-bar-bg"><div class="fit-bar" style="width:${fit||'0%'};background:${fitColor(fit)}"></div></div></div></div><div class="tags"><select class="status-select" style="background:${s.bg};color:${s.c}" onchange="updateStatus(${ri+2},this.value)">${opts}</select>${rb>0?`<span class="pill blanks-badge">${rb} blank${rb>1?'s':''}</span>`:''}${row[4]?`<span class="tag">${row[4]}</span>`:''}${row[5]?`<span class="tag">${row[5]}</span>`:''}</div>${(row[19]||row[21]||row[22])?`<div class="info-grid">${row[19]?`<div class="info-cell"><div class="info-label">Next action</div><div class="info-value">${row[19]}${row[20]?' · '+row[20]:''}</div></div>`:''}${row[21]?`<div class="info-cell"><div class="info-label">Recruiter</div><div class="info-value">${row[21]}</div></div>`:''}${row[22]?`<div class="info-cell"><div class="info-label">Comp</div><div class="info-value">${row[22]}</div></div>`:''}</div>`:''} ${row[24]?`<div class="card-notes">${row[24]}</div>`:''}</div>`;});}
+  document.getElementById('tab-pipeline').innerHTML=pH;
+  let iH='';
+  if(intRows.length===0){iH='<div class="empty">No interviews logged yet. Fill the JOB-001 blanks to add your first entry.</div>';}
+  else{intRows.forEach(row=>{const st=row[2]||'';const s=SC[st]||SC['Tracking'];const tags=[['Prep',row[10]],['Follow-up',row[16]],['Debrief',row[18]],['Outcome',row[19]]].filter(([,v])=>v).map(([l,v])=>`<span class="tag">${l}: ${v}</span>`).join('');iH+=`<div class="card"><div class="card-header"><div><div class="card-title">${row[1]||''}</div><div class="card-sub">${row[6]||''}${row[7]?' · '+row[7]:''}</div><div class="card-meta">${row[3]||''}${row[4]?' · '+row[4]+' mins':''}${row[5]?' · '+row[5]:''}</div></div><span class="pill" style="background:${s.bg};color:${s.c};flex-shrink:0">${st}</span></div>${row[9]?`<div class="card-notes" style="font-style:normal;margin-top:0;margin-bottom:10px">${row[9]}</div>`:''}<div class="tags">${tags}</div></div>`;});}
+  document.getElementById('tab-interviews').innerHTML=iH;
+  let cH='';
+  if(conRows.length===0){cH='<div class="empty">No contacts yet.</div>';}
+  else{conRows.forEach(row=>{cH+=`<div class="card"><div class="card-header"><div><div class="card-title">${row[2]||''}</div><div class="card-sub">${row[3]||''}${row[1]?' · '+row[1]:''}</div></div><span class="pill" style="background:#EEEDFE;color:#3C3489;flex-shrink:0">${row[5]||''}</span></div>${row[9]?`<div class="card-notes" style="font-style:normal;margin-top:0;margin-bottom:8px">${row[9]}</div>`:''}${row[13]?`<div class="card-notes" style="margin-bottom:8px">${row[13]}</div>`:''}<div class="tags">${row[7]?`<a href="${row[7]}" target="_blank" class="tag">LinkedIn →</a>`:''}${row[14]?`<span class="tag">Last contact: ${row[14]}</span>`:''}${row[16]?`<span class="tag">${row[16]}</span>`:''}</div></div>`;});}
+  document.getElementById('tab-contacts').innerHTML=cH;
+}
+async function fillBlanks(){
+  const btn=document.getElementById('fill-btn');const msg=document.getElementById('fill-msg');
+  if(!btn)return;btn.disabled=true;
+  msg.textContent='Updating Job Pipeline...';
+  const r1=await api({action:'update_row',sheet:'Job Pipeline',row:2,values:JOB001});
+  if(r1.status==='error'){msg.textContent='Write failed: '+r1.message;btn.disabled=false;return;}
+  msg.textContent='Adding interview entry...';
+  const hasInt=appData?.interviews?.length>1;
+  if(!hasInt){const r2=await api({action:'append_row',sheet:'Interview Log',values:INT_ROW});if(r2.status==='error'){msg.textContent='Interview log write failed';btn.disabled=false;return;}}
+  msg.textContent='Updating contacts...';
+  await api({action:'update_row',sheet:'Contacts',row:2,values:CON_ROW});
+  document.getElementById('banner-area').innerHTML='<div class="banner banner-green"><span>All fields written to sheet successfully</span></div>';
+  showToast('Sheet updated');
+  setTimeout(()=>load(true),2500);
+}
+async function updateStatus(sheetRow,newVal){
+  const r=await api({action:'update_cell',sheet:'Job Pipeline',row:sheetRow,col:14,value:newVal});
+  if(r.status==='ok'){showToast(`Status updated to "${newVal}"`);load(true);}
+  else{showToast('Update failed: '+r.message);}
+}
+function switchTab(name,el){
+  ['pipeline','interviews','contacts'].forEach(t=>{document.getElementById('tab-'+t).style.display=t===name?'block':'none';});
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+load();
+</script>
+</body>
+</html>
