@@ -574,8 +574,11 @@ function renderMatchResult(r) {
   var today = new Date().toLocaleDateString('en-GB');
 
   // Build tracker values array — safe, no HTML encoding needed
-  var trackerValues = [
-    '',                                    // A: Job ID (auto)
+var pipeRows = appData ? (appData.pipeline || []).slice(1).filter(function(r){ return r[0]; }) : [];
+var nextId = 'JOB-' + String(pipeRows.length + 1).padStart(3, '0');
+
+var trackerValues = [
+    nextId,                                // A: Job ID (generated)
     t.company || r.company || '',          // B: Company
     t.role_title || r.role || '',          // C: Role Title
     t.company_stage || '',                 // D: Company Stage
