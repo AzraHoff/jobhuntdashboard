@@ -367,10 +367,16 @@ function renderMatchResult(r){
     ${gaps?`<div class="result-section"><h4>Gaps to address</h4><ul>${gaps}</ul></div>`:''}
     <div class="tracker-block"><div class="tracker-block-title">Tracker update — write directly to Job Pipeline</div>${rows}<button class="write-btn" id="write-btn" onclick="writeMatchStored()">Write to sheet →</button></div>
   </div>`;
-  document.getElementById('match-result').scrollIntoView({behavior:'smooth',block:'start'});
+  window._lastTrackerValues = trackerValues;
+ document.getElementById('match-result').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-async function writeMatch(valsJson){
+async function writeMatchStored(){
+  if(!window._lastTrackerValues){toast('No tracker data — re-run the match engine');return;}
+  await writeMatch(window._lastTrackerValues);
+}
+
+async function writeMatch(vals){
   const btn=document.getElementById('write-btn');
   if(btn){btn.disabled=true;btn.textContent='Writing...';}
   let vals;try{vals=JSON.parse(valsJson);}catch{toast('Parse error');return;}
