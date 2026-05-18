@@ -281,7 +281,7 @@ async function claudeApi(system,user,maxTokens=1500){
       headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
       body:JSON.stringify({model:CLAUDE_MODEL,max_tokens:maxTokens,system,messages:[{role:'user',content:user}]})
     });
-    if(!res.ok){const err=await res.json();toast('API error: '+(err.error?.message||res.status));return null;}
+    if(!res.ok){   const err=await res.json();   const msg=JSON.stringify(err);   console.error('Claude API error full response:',msg);   toast('API error: '+msg.slice(0,120));   return null; }
     const data=await res.json();
     return data.content?.[0]?.text||null;
   }catch(e){toast('API call failed: '+e.message);return null;}
