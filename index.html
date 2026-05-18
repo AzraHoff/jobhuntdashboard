@@ -302,10 +302,48 @@ async function runMatchEngine(){
   document.getElementById('match-btn-text').textContent='Run match engine';
   btn.disabled=false;
   if(!raw)return;
-  let result;
-  try{result=JSON.parse(raw.replace(/```json|```/g,'').trim());}catch(e){toast('Could not parse result — try again');return;}
-  renderMatchResult(result);
-}
+ let result;
+try {
+  // Strip markdown fences and clean common JSON-breaking characters
+  let cleaned = raw
+    .replace(/```json/g,'')
+    .replace(/```/g,'')
+    .trim();
+  // Find the outermost JSON object
+  const start = cleaned.indexOf('{');
+  const end = cleaned.lastIndexOf('}');
+  if (start === -1 || end === -1) throw new Error('No JSON object found');
+  cleaned = cleaned.slice(start, end + 1);
+  result = JSON.parse(cleaned);
+} catch(e) {
+  console.error('Parse error:', e, 'Raw:', raw);
+  // Fallback: extract key fields manually and build a basic result
+  const scoreMatch = raw.match(/"overall_score"\s*:\s*(\d+)/);
+  const companyMatch = raw.match(/"company"\s*:\s*"([^"]+)"/);
+  const roleMatch = raw.match(/"role"\s*:\s*"([^"]+)"/);
+  const recMatch = raw.match(/"recommendation"\s*:\s*"([^"]+)"/);
+  if (scoreMatch) {
+    result = {
+      overall_score: parseInt(scoreMatch[1]),
+      company: companyMatch ? companyMatch[1] : 'Unknown',
+      role: roleMatch ? roleMatch[1] : 'Unknown',
+      recommendation: recMatch ? recMatch[1] : 'review',
+      recommendation_reason: 'Extracted from partial parse',
+      narrative_block: 'market builder',
+      dimensions: [],
+      strengths: [],
+      gaps: [],
+      tracker: {
+        company: companyMatch ? companyMatch[1] : '',
+        role_title: roleMatch ? roleMatch[1] : '',
+        company_stage: '', sector: '', motion: '', territory: '',
+        fit_rationale: '', next_action: 'Review and complete manually', notes: ''
+      }
+    };
+  } else {
+    toast('Parse failed — try pasting a shorter JD');
+    return;
+  }
 
 function renderMatchResult(r){
   const sc=r.overall_score||0;
@@ -327,7 +365,7 @@ function renderMatchResult(r){
     <div class="dim-grid">${dims}</div>
     ${strengths?`<div class="result-section"><h4>Strengths</h4><ul>${strengths}</ul></div>`:''}
     ${gaps?`<div class="result-section"><h4>Gaps to address</h4><ul>${gaps}</ul></div>`:''}
-    <div class="tracker-block"><div class="tracker-block-title">Tracker update — write directly to Job Pipeline</div>${rows}<button class="write-btn" id="write-btn" onclick="writeMatch(${esc(safeVals)})">Write to sheet →</button></div>
+    <div class="tracker-block"><div class="tracker-block-title">Tracker update — write directly to Job Pipeline</div>${rows}<button class="write-btn" id="write-btn" onclick="writeMatchStored()">Write to sheet →</button></div>
   </div>`;
   document.getElementById('match-result').scrollIntoView({behavior:'smooth',block:'start'});
 }
