@@ -3,173 +3,412 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Job Hunt Assistant</title>
+<title>Job Hunt Assistant — Kayjay</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  :root{
-    --teal:#1A6B5A;--teal-light:#E1F5EE;--teal-dark:#0F6E56;
-    --purple-light:#EEEDFE;--purple-dark:#3C3489;
-    --amber-light:#FAEEDA;--amber-dark:#633806;
-    --green-light:#EAF3DE;--green-dark:#27500A;
-    --red-light:#FCEBEB;--red-dark:#791F1F;
-    --blue-light:#E6F1FB;--blue-dark:#0C447C;
-    --coral-light:#FAECE7;--coral-dark:#712B13;
-    --bg:#F8F7F4;--surface:#FFFFFF;--border:#E5E3DC;--border2:#D0CEC5;
-    --text:#1A1A1A;--text2:#555550;--text3:#888780;
-    --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  }
-  body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;min-height:100vh}
-  .container{max-width:760px;margin:0 auto;padding:24px 20px 60px}
-  .header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
-  .header-left h1{font-size:18px;font-weight:600;color:var(--text)}
-  .header-left p{font-size:12px;color:var(--text3);margin-top:3px}
-  .btn{font-size:12px;padding:6px 14px;border:1px solid var(--border2);border-radius:7px;background:var(--surface);cursor:pointer;color:var(--text);font-family:var(--font);transition:background .15s}
-  .btn:hover{background:var(--bg)}
-  .banner{border-radius:9px;padding:11px 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-  .banner-amber{background:var(--amber-light);color:var(--amber-dark)}
-  .banner-green{background:var(--green-light);color:var(--green-dark)}
-  .banner-red{background:var(--red-light);color:var(--red-dark)}
-  .banner span{font-size:12px;line-height:1.5;flex:1}
-  .banner-btn{font-size:11px;padding:5px 13px;border:none;border-radius:6px;cursor:pointer;font-family:var(--font);white-space:nowrap;flex-shrink:0}
-  .banner-btn-amber{background:var(--amber-dark);color:#fff}
-  .banner-btn-amber:hover{background:#7a4508}
-  .banner-btn-amber:disabled{opacity:.6;cursor:default}
-  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
-  .metric{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:12px 13px}
-  .metric-label{font-size:11px;color:var(--text3);margin-bottom:4px}
-  .metric-value{font-size:22px;font-weight:600;color:var(--text)}
-  .metric-sub{font-size:11px;color:var(--text3);margin-top:2px}
-  .tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:16px}
-  .tab{font-size:13px;padding:8px 16px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--text3);transition:color .15s}
-  .tab.active{color:var(--text);border-bottom-color:var(--teal);font-weight:500}
-  .tab:hover:not(.active){color:var(--text2)}
-  .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:9px;transition:border-color .15s}
-  .card:hover{border-color:var(--border2)}
-  .card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
-  .card-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
-  .card-sub{font-size:12px;color:var(--text2)}
-  .card-meta{font-size:11px;color:var(--text3);margin-top:2px}
-  .card-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;padding-left:12px}
-  .fit-score{font-size:13px;font-weight:600}
-  .fit-bar-bg{width:56px;height:3px;background:var(--border);border-radius:2px}
-  .fit-bar{height:3px;border-radius:2px}
-  .pill{display:inline-block;font-size:11px;padding:2px 9px;border-radius:10px;font-weight:500}
-  .tag{font-size:11px;padding:2px 8px;border-radius:7px;border:1px solid var(--border);color:var(--text2);display:inline-block}
-  .tags{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
-  .status-select{font-size:11px;padding:3px 8px;border-radius:8px;font-weight:500;cursor:pointer;border:none;outline:none;font-family:var(--font)}
-  .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin-top:10px}
-  .info-cell{background:var(--bg);border-radius:7px;padding:7px 9px}
-  .info-label{font-size:10px;color:var(--text3);margin-bottom:2px;text-transform:uppercase;letter-spacing:.03em}
-  .info-value{font-size:12px;color:var(--text);line-height:1.4}
-  .card-notes{font-size:11px;color:var(--text2);font-style:italic;line-height:1.55;margin-top:8px}
-  .blanks-badge{background:var(--amber-light);color:var(--amber-dark)}
-  .empty{color:var(--text3);font-size:13px;padding:2rem 0;text-align:center}
-  .loading{display:flex;align-items:center;justify-content:center;height:200px;flex-direction:column;gap:12px}
-  .spinner{width:24px;height:24px;border:2px solid var(--border2);border-top-color:var(--teal);border-radius:50%;animation:spin .8s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1A1A1A;color:#fff;font-size:12px;padding:9px 18px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:9999;white-space:nowrap}
-  .toast.show{opacity:1}
-  a.tag{text-decoration:none;cursor:pointer}
-  a.tag:hover{background:var(--bg)}
-  @media(max-width:520px){.metrics{grid-template-columns:repeat(2,1fr)}.tab{padding:8px 10px;font-size:12px}}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0E0E0E;--ink2:#3A3A3A;--ink3:#7A7870;--ink4:#AEADA8;--paper:#F5F3EE;--surface:#FFFFFF;--surface2:#FAFAF7;--teal:#1A6B5A;--teal2:#E0F0EB;--teal3:#0D4F42;--amber:#8A5200;--amber2:#FEF0D8;--red:#8A1A1A;--red2:#FDE8E8;--green:#2A5E1A;--green2:#E8F5E2;--purple:#3C3489;--purple2:#EEEDFE;--coral:#712B13;--coral2:#FAECE7;--border:#E8E6DF;--border2:#D4D1C8;--font-display:'DM Serif Display',serif;--font-body:'Syne',sans-serif;--font-mono:'DM Mono',monospace;--r:10px;--r-sm:6px;--shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04);--shadow-lg:0 4px 24px rgba(0,0,0,.10),0 1px 4px rgba(0,0,0,.06)}
+body{font-family:var(--font-body);background:var(--paper);color:var(--ink);min-height:100vh;font-size:14px}
+.shell{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+.sidebar{background:var(--ink);padding:28px 20px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.main{padding:32px 28px 60px;max-width:860px}
+.logo{font-family:var(--font-display);font-size:20px;color:#fff;margin-bottom:4px;line-height:1.2}
+.logo-sub{font-size:11px;color:var(--ink4);margin-bottom:32px;font-family:var(--font-mono)}
+.nav-label{font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;margin-top:20px;font-family:var(--font-mono)}
+.nav-label:first-of-type{margin-top:0}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r-sm);cursor:pointer;color:var(--ink4);font-size:13px;transition:all .15s;margin-bottom:2px}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-item.active{background:rgba(255,255,255,.1);color:#fff;font-weight:500}
+.nav-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.sidebar-footer{margin-top:auto;padding-top:20px}
+.api-status{font-size:11px;font-family:var(--font-mono);padding:8px 10px;border-radius:var(--r-sm);display:flex;align-items:center;gap:6px}
+.api-status.connected{background:rgba(26,107,90,.3);color:#5DC9A8}
+.api-status.disconnected{background:rgba(138,26,26,.2);color:#E08080}
+.api-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.api-panel{background:var(--ink);border-radius:var(--r);padding:20px 22px;margin-bottom:24px;display:flex;gap:14px;align-items:flex-end}
+.api-field{flex:1}
+.api-label{font-size:11px;color:var(--ink4);font-family:var(--font-mono);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.api-label-dot{width:5px;height:5px;border-radius:50%;background:#E08080}
+.api-label-dot.ok{background:#5DC9A8}
+.api-input{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-sm);padding:9px 12px;font-family:var(--font-mono);font-size:12px;color:#fff;outline:none;transition:border-color .15s}
+.api-input:focus{border-color:rgba(255,255,255,.3)}
+.api-input::placeholder{color:rgba(255,255,255,.25)}
+.api-connect-btn{padding:9px 18px;background:var(--teal);color:#fff;border:none;border-radius:var(--r-sm);font-family:var(--font-body);font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .15s}
+.api-connect-btn:hover{background:var(--teal3)}
+.api-note{font-size:11px;color:var(--ink4);margin-top:6px;font-family:var(--font-mono)}
+.page-header{margin-bottom:28px}
+.page-title{font-family:var(--font-display);font-size:32px;color:var(--ink);line-height:1.1;margin-bottom:6px}
+.page-sub{font-size:13px;color:var(--ink3)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
+.metric{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;transition:transform .15s,box-shadow .15s;box-shadow:var(--shadow)}
+.metric:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.metric-label{font-size:11px;color:var(--ink3);margin-bottom:6px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.04em}
+.metric-value{font-family:var(--font-display);font-size:28px;color:var(--ink);line-height:1}
+.metric-sub{font-size:11px;color:var(--ink4);margin-top:4px}
+.banner{border-radius:var(--r);padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.banner-amber{background:var(--amber2);border:1px solid #F0D090;color:var(--amber)}
+.banner-green{background:var(--green2);border:1px solid #B8DCA8;color:var(--green)}
+.banner-red{background:var(--red2);border:1px solid #EDB8B8;color:var(--red)}
+.banner span{font-size:12px;line-height:1.5;flex:1}
+.banner-btn{font-size:11px;padding:6px 14px;border:none;border-radius:var(--r-sm);cursor:pointer;font-family:var(--font-body);font-weight:500;white-space:nowrap;flex-shrink:0}
+.banner-btn:disabled{opacity:.5;cursor:default}
+.banner-btn-amber{background:var(--amber);color:#fff}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;margin-bottom:10px;transition:border-color .15s,box-shadow .15s;box-shadow:var(--shadow)}
+.card:hover{border-color:var(--border2);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.card-title{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.card-sub{font-size:12px;color:var(--ink2)}
+.card-meta{font-size:11px;color:var(--ink3);margin-top:2px;font-family:var(--font-mono)}
+.card-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;padding-left:14px}
+.fit-score{font-size:15px;font-weight:700;font-family:var(--font-mono)}
+.fit-bar-bg{width:60px;height:3px;background:var(--border);border-radius:2px}
+.fit-bar{height:3px;border-radius:2px}
+.tags{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tag{font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid var(--border);color:var(--ink2);background:var(--surface2);font-family:var(--font-mono)}
+.pill{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;font-family:var(--font-mono)}
+.status-sel{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;cursor:pointer;border:none;outline:none;font-family:var(--font-mono)}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px;margin-top:12px}
+.info-cell{background:var(--surface2);border-radius:var(--r-sm);padding:8px 10px;border:1px solid var(--border)}
+.info-label{font-size:10px;color:var(--ink3);margin-bottom:3px;text-transform:uppercase;letter-spacing:.05em;font-family:var(--font-mono)}
+.info-value{font-size:12px;color:var(--ink);line-height:1.4}
+.card-notes{font-size:12px;color:var(--ink2);line-height:1.6;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-style:italic}
+.match-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:10px;box-shadow:var(--shadow)}
+.match-panel h3{font-family:var(--font-display);font-size:20px;margin-bottom:6px;color:var(--ink)}
+.jd-input{width:100%;min-height:160px;border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 14px;font-family:var(--font-body);font-size:13px;color:var(--ink);background:var(--surface2);resize:vertical;outline:none;transition:border-color .15s;line-height:1.6}
+.jd-input:focus{border-color:var(--teal)}
+.jd-input::placeholder{color:var(--ink4)}
+.match-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{font-size:13px;padding:9px 18px;border-radius:var(--r-sm);cursor:pointer;font-family:var(--font-body);font-weight:500;border:none;transition:all .15s;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal3)}
+.btn-primary:disabled{opacity:.5;cursor:default}
+.btn-secondary{background:var(--surface);color:var(--ink);border:1px solid var(--border2)}
+.btn-secondary:hover{background:var(--surface2)}
+.ai-result{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;margin-top:14px}
+.ai-result-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.ai-result-score{font-family:var(--font-display);font-size:48px;line-height:1}
+.ai-result-label{font-size:11px;color:var(--ink3);font-family:var(--font-mono);margin-top:2px}
+.ai-result-rec{padding:6px 12px;border-radius:20px;font-size:12px;font-weight:500;font-family:var(--font-mono)}
+.rec-pursue{background:var(--green2);color:var(--green)}
+.rec-review{background:var(--amber2);color:var(--amber)}
+.rec-skip{background:var(--red2);color:var(--red)}
+.dim-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+.dim{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px 12px}
+.dim-top{display:flex;justify-content:space-between;margin-bottom:5px}
+.dim-name{font-size:11px;font-weight:500;color:var(--ink);font-family:var(--font-mono)}
+.dim-score{font-size:12px;font-weight:600;font-family:var(--font-mono)}
+.dim-bar-bg{height:3px;background:var(--border);border-radius:2px;margin-bottom:5px}
+.dim-bar{height:3px;border-radius:2px}
+.dim-note{font-size:11px;color:var(--ink3);line-height:1.4}
+.result-section{margin-bottom:12px}
+.result-section h4{font-size:11px;font-weight:600;color:var(--ink);text-transform:uppercase;letter-spacing:.05em;font-family:var(--font-mono);margin-bottom:6px}
+.result-section ul{font-size:12px;color:var(--ink2);line-height:1.7;padding-left:16px}
+.tracker-block{background:var(--ink);border-radius:var(--r-sm);padding:12px 14px;margin-top:12px}
+.tracker-block-title{font-size:10px;color:var(--ink4);font-family:var(--font-mono);margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em}
+.tracker-row{display:flex;justify-content:space-between;margin-bottom:4px;gap:12px}
+.tracker-key{font-size:11px;color:var(--ink3);font-family:var(--font-mono);flex-shrink:0;min-width:100px}
+.tracker-val{font-size:11px;color:#E8E6DF;font-family:var(--font-mono);text-align:right;word-break:break-word;max-width:260px}
+.write-btn{width:100%;margin-top:10px;padding:8px;background:var(--teal);color:#fff;border:none;border-radius:var(--r-sm);font-family:var(--font-body);font-size:12px;font-weight:500;cursor:pointer;transition:background .15s}
+.write-btn:hover{background:var(--teal3)}
+.write-btn:disabled{opacity:.5;cursor:default}
+.brief-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:10px;box-shadow:var(--shadow)}
+.brief-panel h3{font-family:var(--font-display);font-size:20px;margin-bottom:4px;color:var(--ink)}
+.brief-section-head{font-weight:600;color:var(--ink);font-size:13px;margin-top:16px;margin-bottom:5px;display:block}
+.brief-section-head:first-child{margin-top:0}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--ink);color:#fff;font-size:12px;padding:10px 18px;border-radius:var(--r);pointer-events:none;opacity:0;transition:opacity .2s,transform .2s;z-index:9999;transform:translateY(6px);font-family:var(--font-mono);box-shadow:var(--shadow-lg)}
+.toast.show{opacity:1;transform:translateY(0)}
+.empty{color:var(--ink3);font-size:13px;padding:2.5rem 0;text-align:center;font-family:var(--font-mono)}
+.contact-avatar{width:36px;height:36px;border-radius:50%;background:var(--purple2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--purple);flex-shrink:0;font-family:var(--font-mono)}
+@media(max-width:700px){.shell{grid-template-columns:1fr}.sidebar{display:none}.metrics{grid-template-columns:repeat(2,1fr)}.dim-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="container">
-  <div class="header">
-    <div class="header-left">
-      <h1>Job Hunt Assistant</h1>
-      <p id="sync-status">Connecting...</p>
+<div class="shell">
+<div class="sidebar">
+  <div class="logo">Job Hunt<br><em>Assistant</em></div>
+  <div class="logo-sub">Kayjay Abayomi</div>
+  <div class="nav-label">Modules</div>
+  <div class="nav-item active" onclick="showView('dashboard',this)"><div class="nav-dot" style="background:#5DC9A8"></div>Dashboard</div>
+  <div class="nav-item" onclick="showView('match',this)"><div class="nav-dot" style="background:#A89EF0"></div>Match Engine</div>
+  <div class="nav-item" onclick="showView('brief',this)"><div class="nav-dot" style="background:#F0C56A"></div>Daily Brief</div>
+  <div class="nav-label">Tracker</div>
+  <div class="nav-item" onclick="showView('pipeline',this)"><div class="nav-dot" style="background:#7DD4C0"></div>Job Pipeline</div>
+  <div class="nav-item" onclick="showView('interviews',this)"><div class="nav-dot" style="background:#F0A87A"></div>Interviews</div>
+  <div class="nav-item" onclick="showView('contacts',this)"><div class="nav-dot" style="background:#E89090"></div>Contacts</div>
+  <div class="sidebar-footer">
+    <div class="api-status disconnected" id="sidebar-api-status">
+      <div class="api-dot" style="background:#E08080"></div>
+      <span id="sidebar-api-text">API not connected</span>
     </div>
-    <button class="btn" onclick="load(true)">Refresh</button>
+  </div>
+</div>
+<div class="main">
+  <div class="api-panel" id="api-panel">
+    <div class="api-field">
+      <div class="api-label"><div class="api-label-dot" id="api-dot"></div><span id="api-label-text">Anthropic API Key — paste securely, never stored</span></div>
+      <input type="password" class="api-input" id="api-key-input" placeholder="sk-ant-api03-..." autocomplete="off">
+      <div class="api-note">Stays in your browser only · never sent to Claude · required for AI modules</div>
+    </div>
+    <button class="api-connect-btn" id="api-connect-btn" onclick="connectApi()">Connect</button>
   </div>
   <div id="banner-area"></div>
-  <div class="metrics">
-    <div class="metric"><div class="metric-label">Roles tracked</div><div class="metric-value" id="m-total">—</div><div class="metric-sub">total</div></div>
-    <div class="metric"><div class="metric-label">Strong matches</div><div class="metric-value" id="m-strong">—</div><div class="metric-sub">80%+ fit</div></div>
-    <div class="metric"><div class="metric-label">Active</div><div class="metric-value" id="m-active">—</div><div class="metric-sub">in pipeline</div></div>
-    <div class="metric"><div class="metric-label">Interviews</div><div class="metric-value" id="m-interviews">—</div><div class="metric-sub">logged</div></div>
+  <div id="view-dashboard">
+    <div class="page-header">
+      <div class="page-title">Good morning, Kayjay.</div>
+      <div class="page-sub" id="dashboard-date">Loading your pipeline...</div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="metric-label">Roles tracked</div><div class="metric-value" id="m-total">—</div><div class="metric-sub">total</div></div>
+      <div class="metric"><div class="metric-label">Strong matches</div><div class="metric-value" id="m-strong">—</div><div class="metric-sub">80%+ fit</div></div>
+      <div class="metric"><div class="metric-label">Active</div><div class="metric-value" id="m-active">—</div><div class="metric-sub">in pipeline</div></div>
+      <div class="metric"><div class="metric-label">Interviews</div><div class="metric-value" id="m-interviews">—</div><div class="metric-sub">logged</div></div>
+    </div>
+    <div id="dashboard-pipeline"></div>
   </div>
-  <div class="tabs">
-    <div class="tab active" onclick="switchTab('pipeline',this)">Job Pipeline</div>
-    <div class="tab" onclick="switchTab('interviews',this)">Interview Log</div>
-    <div class="tab" onclick="switchTab('contacts',this)">Contacts</div>
+  <div id="view-match" style="display:none">
+    <div class="page-header"><div class="page-title">Match Engine</div><div class="page-sub">Paste a job description — AI scores it against your profile and writes to your tracker</div></div>
+    <div class="match-panel">
+      <h3>Score a new role</h3>
+      <p style="font-size:12px;color:var(--ink3);margin-bottom:16px;line-height:1.5">Paste the full job description. The engine scores sector fit, territory fit, company stage fit, and motion fit — then writes directly to your Job Pipeline sheet.</p>
+      <textarea class="jd-input" id="jd-input" placeholder="Paste the full job description here..."></textarea>
+      <div class="match-actions">
+        <button class="btn btn-primary" id="match-btn" onclick="runMatchEngine()"><span id="match-btn-text">Run match engine</span></button>
+        <button class="btn btn-secondary" onclick="clearMatch()">Clear</button>
+      </div>
+    </div>
+    <div id="match-result" style="display:none"></div>
   </div>
-  <div id="tab-pipeline"></div>
-  <div id="tab-interviews" style="display:none"></div>
-  <div id="tab-contacts" style="display:none"></div>
+  <div id="view-brief" style="display:none">
+    <div class="page-header"><div class="page-title">Daily Brief</div><div class="page-sub">AI reads your live tracker and generates your morning intelligence report</div></div>
+    <div class="brief-panel">
+      <h3>Generate today's brief</h3>
+      <p style="font-size:12px;color:var(--ink3);margin:6px 0 16px;line-height:1.5">Reads your Job Pipeline, Interview Log, and Contacts — surfaces priority actions, upcoming interviews, overdue follow-ups, and your top role of the day.</p>
+      <button class="btn btn-primary" id="brief-btn" onclick="runDailyBrief()"><span id="brief-btn-text">Generate brief</span></button>
+    </div>
+    <div id="brief-result" style="display:none" class="brief-panel"><div id="brief-content" style="font-size:13px;color:var(--ink2);line-height:1.8"></div></div>
+  </div>
+  <div id="view-pipeline" style="display:none">
+    <div class="page-header"><div class="page-title">Job Pipeline</div><div class="page-sub" id="pipeline-sync">Loading...</div></div>
+    <div id="pipeline-cards"></div>
+  </div>
+  <div id="view-interviews" style="display:none">
+    <div class="page-header"><div class="page-title">Interview Log</div><div class="page-sub">All interviews logged against your pipeline</div></div>
+    <div id="interview-cards"></div>
+  </div>
+  <div id="view-contacts" style="display:none">
+    <div class="page-header"><div class="page-title">Contacts</div><div class="page-sub">Hiring team intelligence across all roles</div></div>
+    <div id="contact-cards"></div>
+  </div>
+</div>
 </div>
 <div class="toast" id="toast"></div>
 <script>
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbyfzW8prhGNjgb2ySr3zwB1W9iFeF1FjyXAepr7EYKGKkki1K5t1vtsm25MPY0CHU0v/exec';
-const STATUS_OPTS=['Tracking','Applied','Recruiter screen','Hiring manager','Panel','Skills assessment','Exec / final round','Offer received','Rejected','Withdrawn'];
-const SC={'Tracking':{bg:'#F1EFE8',c:'#444441'},'Applied':{bg:'#E6F1FB',c:'#0C447C'},'Recruiter screen':{bg:'#FAECE7',c:'#712B13'},'Hiring manager':{bg:'#EEEDFE',c:'#3C3489'},'Panel':{bg:'#FAEEDA',c:'#633806'},'Skills assessment':{bg:'#FAEEDA',c:'#633806'},'Exec / final round':{bg:'#EAF3DE',c:'#27500A'},'Offer received':{bg:'#EAF3DE',c:'#27500A'},'Rejected':{bg:'#FCEBEB',c:'#791F1F'},'Withdrawn':{bg:'#F1EFE8',c:'#888780'}};
-const JOB001=['JOB-001','Ox Security','Account Executive — Nordic Region','Series B','AppSec / ASPM','Full-cycle AE','Nordic (Sweden / Norway)','LinkedIn','https://www.linkedin.com/jobs/view/4413114171/','16/05/2026','£65-70K base / £130K OTE','93%','Nordic territory + AppSec native + founding EMEA motion','Recruiter screen','16/05/2026','16/05/2026','CV_OxSecurity_v2','Y','Y','Recruiter screen call — prep pack complete','19/05/2026','Bar Rubinstein','£65-70K base / £130K OTE. Open at £68-70K. Do not volunteer flexibility first.','Active','93% fit. Lead with Nordic pipeline build. Comp anchor £68-70K / £130K OTE. Call Monday 19 May.'];
-const INT_ROW=['JOB-001','Ox Security','Recruiter screen','19/05/2026','15','Video','Bar Rubinstein','Global Talent Acquisition Partner','https://www.linkedin.com/in/bar-rubinstein-506b69225/','Tel Aviv-based. 7 months at Ox. EMEA hiring centrally. Checks: Nordic experience, AppSec, AE evidence, comp alignment, startup comfort.','Y','','','','','','N','','N','Pending','15-min video. Lead with Nordic pipeline first. Comp anchor £68-70K.'];
-const CON_ROW=['CON-001','Ox Security','Bar Rubinstein','Global Talent Acquisition Partner','Talent','Recruiter','JOB-001','https://www.linkedin.com/in/bar-rubinstein-506b69225/','','Global TA Partner, Ox Security. Tel Aviv-based. 7 months at company. EMEA hiring centrally.','Ox Security','','','Direct candidates who make notes easy. Checks: Nordic, AppSec, AE evidence, comp, startup comfort.','16/05/2026','Email','Booked Monday 19 May recruiter screen. 15 mins video.'];
-let appData=null;
-function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
-async function api(params){const url=new URL(SCRIPT_URL);Object.entries(params).forEach(([k,v])=>url.searchParams.set(k,typeof v==='object'?JSON.stringify(v):String(v)));const res=await fetch(url.toString());const text=await res.text();try{return JSON.parse(text);}catch{return{status:'error',message:'Invalid response'};}}
-async function load(quiet=false){
-  if(!quiet){document.getElementById('tab-pipeline').innerHTML='<div class="loading"><div class="spinner"></div><span style="font-size:12px;color:#888">Connecting to your tracker...</span></div>';}
-  else{document.getElementById('sync-status').textContent='Syncing...';}
-  try{const r=await api({action:'read_all'});if(r.status==='ok'){appData=r;const now=new Date();document.getElementById('sync-status').textContent=`Synced ${now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}`;render();}else{showErr(r.message||'Could not read sheet');}}
-  catch(e){showErr('Cannot connect. Check the Apps Script is deployed correctly.');}
+const CLAUDE_MODEL='claude-sonnet-4-20250514';
+const KAYJAY_PROFILE=`PROFILE: KAYODE 'KAYJAY' ABAYOMI
+Location: London, UK | Target roles: SMB/Mid-Market AE, Full-Cycle BD | Sectors: AppSec, DevSecOps, cybersecurity | Territory: EMEA, Nordic, UKI
+
+CAREER:
+- BDE Full-Cycle, Riversafe, Sep 2025-Present, UKI. £200K+ pipeline in 60 days. £130K closed Q1 (£250K target). Premier League club: threat briefing became 2-year £200K/year migration project. Built sales stack. Onboarded CrowdStrike and Akamai as partners.
+- EMEA Development Lead (Founding Rep), Endor Labs, Jun 2024-Sep 2025. First EMEA hire. Pipeline $150K to $1.5M in 12 months. 150% quota H1 2025 ($900K vs $600K). Logos: Booking Group Holdings, Randstad, AO. EMEA fastest deal record 6 weeks. Most meetings at single event 28. Rising Star 2024. 20+ conferences RSA, OWASP, FS-ISAC.
+- Strategic Account Rep, Snyk, Jan 2023-Jun 2024. $200K closing quota. $550K+ closed, 76% PoV-to-close across 97 meetings. MEDDPICC. Truecaller on-site 80+ staff. Maersk workshops.
+- Senior SDR, Snyk, Feb 2022-Jan 2023. Nordic from scratch. Pipeline under $200K to $1M per quarter. 120%+ targets. Promoted 12 months.
+- SDR, OwnBackup, Sep 2021-Feb 2022. 100+ daily touchpoints.
+
+METRICS: 150% quota H1 2025 | $1.5M EMEA pipeline | 76% PoV-to-close | Nordic under $200K to $1M/Q | £130K Q1 ramp | £200K/year multi-year deal | Fastest EMEA deal 6 weeks | 28 meetings one event
+
+MATCH ENGINE:
+- Stage: Series A-C=High, Series D-E/Pre-IPO=Medium, Large public=Low
+- Sector: AppSec/DevSecOps=High, Cloud security=Medium, Broader cyber=Medium, General SaaS=Low
+- Motion: SMB/MidMkt AE=High, Full-cycle BD=High, Enterprise AE=Medium, SDR/BDR=Low
+- Signals: Founding/first EMEA hire=High, EMEA territory=High, Nordic=High, US-only=Low
+- Comp: Target £65-70K base / £130K OTE
+
+OBJECTIONS: "AE tenure short" - Snyk SAR had $200K closing quota, Endor full-cycle 150%, Riversafe full-cycle. 3+ years full-cycle varied titles. "Moving around" - Nearly 3 years Snyk 2 roles promoted. Each move more scope. Common thread AppSec early-stage EMEA.
+
+NARRATIVES: (1) AppSec native: 5 years exclusively AppSec/DevSecOps. (2) Market builder: EMEA from zero Endor, Nordic from zero Snyk. (3) Full-cycle operator: Premier League deal, 150% quota. (4) Creative GTM: Zapier+AI automation, VR content, 28 meetings one event.`;
+
+const STATUS_COLORS={'Tracking':{bg:'#F1EFE8',c:'#444441'},'Applied':{bg:'#E6F1FB',c:'#0C447C'},'Recruiter screen':{bg:'#FAECE7',c:'#712B13'},'Hiring manager':{bg:'#EEEDFE',c:'#3C3489'},'Panel':{bg:'#FAEEDA',c:'#633806'},'Skills assessment':{bg:'#FAEEDA',c:'#633806'},'Exec / final round':{bg:'#EAF3DE',c:'#27500A'},'Offer received':{bg:'#EAF3DE',c:'#27500A'},'Rejected':{bg:'#FCEBEB',c:'#791F1F'},'Withdrawn':{bg:'#F1EFE8',c:'#888780'}};
+const STATUS_OPTS=Object.keys(STATUS_COLORS);
+let apiKey='',appData=null;
+
+function toast(msg,dur=2500){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),dur);}
+function fitColor(s){const n=parseInt(s);return n>=80?'#1A6B5A':n>=60?'#8A5200':'#8A1A1A';}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function initials(n){return(n||'').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();}
+
+function connectApi(){
+  const key=document.getElementById('api-key-input').value.trim();
+  if(!key.startsWith('sk-ant-')){toast('Key should start with sk-ant-');return;}
+  apiKey=key;
+  document.getElementById('api-key-input').value='••••••••••••••••••••••••••••••••';
+  document.getElementById('api-dot').classList.add('ok');
+  document.getElementById('api-label-text').textContent='API key connected — stays in your browser only';
+  document.getElementById('sidebar-api-status').className='api-status connected';
+  document.getElementById('sidebar-api-text').textContent='API connected';
+  document.getElementById('api-connect-btn').textContent='✓ Connected';
+  document.getElementById('api-connect-btn').disabled=true;
+  toast('API key connected');
 }
-function showErr(msg){document.getElementById('banner-area').innerHTML=`<div class="banner banner-red"><span>${msg}</span></div>`;document.getElementById('sync-status').textContent='Connection failed';}
-function fitColor(s){const n=parseInt(s);return n>=80?'#0F6E56':n>=60?'#854F0B':'#791F1F';}
-function blanksIn(row){return row.filter(c=>c===''||c===null||c===undefined).length;}
-function render(){
-  const pipeRows=(appData.pipeline||[]).slice(1).filter(r=>r[0]);
-  const intRows=(appData.interviews||[]).slice(1).filter(r=>r[0]);
-  const conRows=(appData.contacts||[]).slice(1).filter(r=>r[1]);
-  document.getElementById('m-total').textContent=pipeRows.length;
-  document.getElementById('m-strong').textContent=pipeRows.filter(r=>parseInt(r[11])>=80).length;
-  document.getElementById('m-active').textContent=pipeRows.filter(r=>r[13]&&!['Tracking','Rejected','Withdrawn','Offer received'].includes(r[13])).length;
-  document.getElementById('m-interviews').textContent=intRows.length;
-  const totalBlanks=pipeRows[0]?blanksIn(pipeRows[0]):0;
-  const ba=document.getElementById('banner-area');
-  if(totalBlanks>0){ba.innerHTML=`<div class="banner banner-amber" id="fill-banner"><span id="fill-msg">${totalBlanks} blank field${totalBlanks>1?'s':''} in JOB-001 (Ox Security) — ready to fill</span><button class="banner-btn banner-btn-amber" id="fill-btn" onclick="fillBlanks()">Fill all blanks</button></div>`;}
-  else{ba.innerHTML='';}
-  let pH='';
-  if(pipeRows.length===0){pH='<div class="empty">No roles tracked yet.</div>';}
-  else{pipeRows.forEach((row,ri)=>{const st=row[13]||'';const s=SC[st]||SC['Tracking'];const fit=row[11]||'';const rb=blanksIn(row);const opts=STATUS_OPTS.map(o=>`<option value="${o}"${o===st?' selected':''}>${o}</option>`).join('');pH+=`<div class="card"><div class="card-header"><div style="flex:1;min-width:0;padding-right:12px"><div class="card-title">${row[1]||''}</div><div class="card-sub">${row[2]||''}</div><div class="card-meta">${row[3]||''}${row[6]?' · '+row[6]:''}</div></div><div class="card-right"><span class="fit-score" style="color:${fitColor(fit)}">${fit}</span><div class="fit-bar-bg"><div class="fit-bar" style="width:${fit||'0%'};background:${fitColor(fit)}"></div></div></div></div><div class="tags"><select class="status-select" style="background:${s.bg};color:${s.c}" onchange="updateStatus(${ri+2},this.value)">${opts}</select>${rb>0?`<span class="pill blanks-badge">${rb} blank${rb>1?'s':''}</span>`:''}${row[4]?`<span class="tag">${row[4]}</span>`:''}${row[5]?`<span class="tag">${row[5]}</span>`:''}</div>${(row[19]||row[21]||row[22])?`<div class="info-grid">${row[19]?`<div class="info-cell"><div class="info-label">Next action</div><div class="info-value">${row[19]}${row[20]?' · '+row[20]:''}</div></div>`:''}${row[21]?`<div class="info-cell"><div class="info-label">Recruiter</div><div class="info-value">${row[21]}</div></div>`:''}${row[22]?`<div class="info-cell"><div class="info-label">Comp</div><div class="info-value">${row[22]}</div></div>`:''}</div>`:''} ${row[24]?`<div class="card-notes">${row[24]}</div>`:''}</div>`;});}
-  document.getElementById('tab-pipeline').innerHTML=pH;
-  let iH='';
-  if(intRows.length===0){iH='<div class="empty">No interviews logged yet. Fill the JOB-001 blanks to add your first entry.</div>';}
-  else{intRows.forEach(row=>{const st=row[2]||'';const s=SC[st]||SC['Tracking'];const tags=[['Prep',row[10]],['Follow-up',row[16]],['Debrief',row[18]],['Outcome',row[19]]].filter(([,v])=>v).map(([l,v])=>`<span class="tag">${l}: ${v}</span>`).join('');iH+=`<div class="card"><div class="card-header"><div><div class="card-title">${row[1]||''}</div><div class="card-sub">${row[6]||''}${row[7]?' · '+row[7]:''}</div><div class="card-meta">${row[3]||''}${row[4]?' · '+row[4]+' mins':''}${row[5]?' · '+row[5]:''}</div></div><span class="pill" style="background:${s.bg};color:${s.c};flex-shrink:0">${st}</span></div>${row[9]?`<div class="card-notes" style="font-style:normal;margin-top:0;margin-bottom:10px">${row[9]}</div>`:''}<div class="tags">${tags}</div></div>`;});}
-  document.getElementById('tab-interviews').innerHTML=iH;
-  let cH='';
-  if(conRows.length===0){cH='<div class="empty">No contacts yet.</div>';}
-  else{conRows.forEach(row=>{cH+=`<div class="card"><div class="card-header"><div><div class="card-title">${row[2]||''}</div><div class="card-sub">${row[3]||''}${row[1]?' · '+row[1]:''}</div></div><span class="pill" style="background:#EEEDFE;color:#3C3489;flex-shrink:0">${row[5]||''}</span></div>${row[9]?`<div class="card-notes" style="font-style:normal;margin-top:0;margin-bottom:8px">${row[9]}</div>`:''}${row[13]?`<div class="card-notes" style="margin-bottom:8px">${row[13]}</div>`:''}<div class="tags">${row[7]?`<a href="${row[7]}" target="_blank" class="tag">LinkedIn →</a>`:''}${row[14]?`<span class="tag">Last contact: ${row[14]}</span>`:''}${row[16]?`<span class="tag">${row[16]}</span>`:''}</div></div>`;});}
-  document.getElementById('tab-contacts').innerHTML=cH;
+
+async function sheetsApi(params){
+  const url=new URL(SCRIPT_URL);
+  Object.entries(params).forEach(([k,v])=>url.searchParams.set(k,typeof v==='object'?JSON.stringify(v):String(v)));
+  const res=await fetch(url.toString());
+  const text=await res.text();
+  try{return JSON.parse(text);}catch{return{status:'error',message:'Invalid response'};}
 }
-async function fillBlanks(){
-  const btn=document.getElementById('fill-btn');const msg=document.getElementById('fill-msg');
-  if(!btn)return;btn.disabled=true;
-  msg.textContent='Updating Job Pipeline...';
-  const r1=await api({action:'update_row',sheet:'Job Pipeline',row:2,values:JOB001});
-  if(r1.status==='error'){msg.textContent='Write failed: '+r1.message;btn.disabled=false;return;}
-  msg.textContent='Adding interview entry...';
-  const hasInt=appData?.interviews?.length>1;
-  if(!hasInt){const r2=await api({action:'append_row',sheet:'Interview Log',values:INT_ROW});if(r2.status==='error'){msg.textContent='Interview log write failed';btn.disabled=false;return;}}
-  msg.textContent='Updating contacts...';
-  await api({action:'update_row',sheet:'Contacts',row:2,values:CON_ROW});
-  document.getElementById('banner-area').innerHTML='<div class="banner banner-green"><span>All fields written to sheet successfully</span></div>';
-  showToast('Sheet updated');
-  setTimeout(()=>load(true),2500);
+
+async function loadSheet(quiet=false){
+  try{
+    const r=await sheetsApi({action:'read_all'});
+    if(r.status==='ok'){
+      appData=r;renderAll();
+      const now=new Date();
+      document.getElementById('pipeline-sync').textContent=`Synced ${now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}`;
+      document.getElementById('dashboard-date').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    }else{document.getElementById('banner-area').innerHTML=`<div class="banner banner-red"><span>${esc(r.message)}</span></div>`;}
+  }catch(e){document.getElementById('banner-area').innerHTML=`<div class="banner banner-red"><span>Cannot connect to sheet. Check Apps Script deployment.</span></div>`;}
 }
-async function updateStatus(sheetRow,newVal){
-  const r=await api({action:'update_cell',sheet:'Job Pipeline',row:sheetRow,col:14,value:newVal});
-  if(r.status==='ok'){showToast(`Status updated to "${newVal}"`);load(true);}
-  else{showToast('Update failed: '+r.message);}
+
+async function claudeApi(system,user,maxTokens=1500){
+  if(!apiKey){toast('Connect your API key first');return null;}
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:CLAUDE_MODEL,max_tokens:maxTokens,system,messages:[{role:'user',content:user}]})
+    });
+    if(!res.ok){const err=await res.json();toast('API error: '+(err.error?.message||res.status));return null;}
+    const data=await res.json();
+    return data.content?.[0]?.text||null;
+  }catch(e){toast('API call failed: '+e.message);return null;}
 }
-function switchTab(name,el){
-  ['pipeline','interviews','contacts'].forEach(t=>{document.getElementById('tab-'+t).style.display=t===name?'block':'none';});
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active');
+
+async function runMatchEngine(){
+  const jd=document.getElementById('jd-input').value.trim();
+  if(!jd){toast('Paste a job description first');return;}
+  if(!apiKey){toast('Connect your API key first');return;}
+  const btn=document.getElementById('match-btn');
+  document.getElementById('match-btn-text').innerHTML='<div class="spinner"></div> Scoring...';
+  btn.disabled=true;
+  const raw=await claudeApi(
+    `You are Kayjay's job hunt match engine. Profile:\n\n${KAYJAY_PROFILE}\n\nRespond in valid JSON only. No markdown, no preamble, no explanation.`,
+    `Score this JD against Kayjay's profile. Return JSON:\n{"company":"","role":"","overall_score":85,"recommendation":"pursue","recommendation_reason":"one sentence","narrative_block":"market builder","dimensions":[{"name":"Sector fit","score":90,"rationale":"one line"},{"name":"Territory fit","score":85,"rationale":""},{"name":"Company stage fit","score":80,"rationale":""},{"name":"Motion fit","score":75,"rationale":""}],"strengths":["s1","s2","s3"],"gaps":["g1"],"tracker":{"company":"","role_title":"","company_stage":"","sector":"","motion":"","territory":"","fit_rationale":"","next_action":"","notes":""}}\n\nJOB DESCRIPTION:\n${jd}`,
+    1200
+  );
+  document.getElementById('match-btn-text').textContent='Run match engine';
+  btn.disabled=false;
+  if(!raw)return;
+  let result;
+  try{result=JSON.parse(raw.replace(/```json|```/g,'').trim());}catch(e){toast('Could not parse result — try again');return;}
+  renderMatchResult(result);
 }
-load();
+
+function renderMatchResult(r){
+  const sc=r.overall_score||0;
+  const recClass=r.recommendation==='pursue'?'rec-pursue':r.recommendation==='review'?'rec-review':'rec-skip';
+  const dims=(r.dimensions||[]).map(d=>`<div class="dim"><div class="dim-top"><span class="dim-name">${esc(d.name)}</span><span class="dim-score" style="color:${fitColor(d.score)}">${d.score}%</span></div><div class="dim-bar-bg"><div class="dim-bar" style="width:${d.score}%;background:${fitColor(d.score)}"></div></div><div class="dim-note">${esc(d.rationale)}</div></div>`).join('');
+  const strengths=(r.strengths||[]).map(s=>`<li>${esc(s)}</li>`).join('');
+  const gaps=(r.gaps||[]).map(g=>`<li>${esc(g)}</li>`).join('');
+  const t=r.tracker||{};
+  const today=new Date().toLocaleDateString('en-GB');
+  const trackerValues=['',t.company||r.company||'',t.role_title||r.role||'',t.company_stage||'',t.sector||'',t.motion||'',t.territory||'','',today,'',sc+'%',t.fit_rationale||'','Tracking',today,'','','','N','N','',t.next_action||'','','','Active',t.notes||''];
+  const rows=[['Company',t.company||r.company],['Role',t.role_title||r.role],['Stage',t.company_stage],['Sector',t.sector],['Motion',t.motion],['Territory',t.territory],['Fit Score',sc+'%'],['Fit Rationale',t.fit_rationale],['Status','Tracking'],['Next Action',t.next_action],['Notes',t.notes]].map(([k,v])=>`<div class="tracker-row"><span class="tracker-key">${k}</span><span class="tracker-val">${esc(v||'')}</span></div>`).join('');
+  const safeVals=JSON.stringify(trackerValues);
+  document.getElementById('match-result').style.display='block';
+  document.getElementById('match-result').innerHTML=`<div class="ai-result">
+    <div class="ai-result-header">
+      <div><div class="ai-result-score" style="color:${fitColor(sc)}">${sc}<span style="font-size:24px;opacity:.5">%</span></div><div class="ai-result-label">${esc(r.company)} · ${esc(r.role)}</div></div>
+      <div style="text-align:right"><span class="ai-result-rec ${recClass}">${esc(r.recommendation)}</span><div style="font-size:11px;color:var(--ink3);margin-top:6px;max-width:200px;line-height:1.4">${esc(r.recommendation_reason)}</div><div style="font-size:11px;color:var(--ink3);margin-top:4px">Lead with: <strong>${esc(r.narrative_block)}</strong></div></div>
+    </div>
+    <div class="dim-grid">${dims}</div>
+    ${strengths?`<div class="result-section"><h4>Strengths</h4><ul>${strengths}</ul></div>`:''}
+    ${gaps?`<div class="result-section"><h4>Gaps to address</h4><ul>${gaps}</ul></div>`:''}
+    <div class="tracker-block"><div class="tracker-block-title">Tracker update — write directly to Job Pipeline</div>${rows}<button class="write-btn" id="write-btn" onclick="writeMatch(${esc(safeVals)})">Write to sheet →</button></div>
+  </div>`;
+  document.getElementById('match-result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+async function writeMatch(valsJson){
+  const btn=document.getElementById('write-btn');
+  if(btn){btn.disabled=true;btn.textContent='Writing...';}
+  let vals;try{vals=JSON.parse(valsJson);}catch{toast('Parse error');return;}
+  const r=await sheetsApi({action:'append_row',sheet:'Job Pipeline',values:vals});
+  if(r.status==='ok'){toast('Role added to Job Pipeline');if(btn)btn.textContent='✓ Written to sheet';await loadSheet(true);}
+  else{toast('Write failed: '+r.message);if(btn){btn.disabled=false;btn.textContent='Write to sheet →';}}
+}
+
+function clearMatch(){document.getElementById('jd-input').value='';document.getElementById('match-result').style.display='none';}
+
+async function runDailyBrief(){
+  if(!apiKey){toast('Connect your API key first');return;}
+  const btn=document.getElementById('brief-btn');
+  document.getElementById('brief-btn-text').innerHTML='<div class="spinner"></div> Generating...';
+  btn.disabled=true;
+  const pipeRows=appData?(appData.pipeline||[]).slice(1).filter(r=>r[0]):[];
+  const intRows=appData?(appData.interviews||[]).slice(1).filter(r=>r[0]):[];
+  const today=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const pipe=pipeRows.length>0?pipeRows.map(r=>`${r[1]} — ${r[2]} — Status: ${r[13]} — Fit: ${r[11]} — Next: ${r[19]} (${r[20]}) — Notes: ${r[24]}`).join('\n'):'No roles tracked yet.';
+  const ints=intRows.length>0?intRows.map(r=>`${r[1]} Stage: ${r[2]} Date: ${r[3]} Interviewer: ${r[6]} Outcome: ${r[19]}`).join('\n'):'No interviews logged.';
+  const result=await claudeApi(
+    `You are Kayjay's job hunt AI. Profile:\n\n${KAYJAY_PROFILE}\n\nGenerate a concise daily brief. Be direct and specific. Reference actual companies. Use these exact headers: PIPELINE SUMMARY, PRIORITY ACTION, TOP ROLE, UPCOMING INTERVIEWS, FOLLOW-UPS DUE, TRACKER UPDATES NEEDED.`,
+    `Today is ${today}.\n\nJOB PIPELINE:\n${pipe}\n\nINTERVIEW LOG:\n${ints}\n\nGenerate my daily brief. Tight — 2 minutes to read. Flag anything time-sensitive.`,
+    800
+  );
+  document.getElementById('brief-btn-text').textContent='Generate brief';
+  btn.disabled=false;
+  if(!result)return;
+  const el=document.getElementById('brief-result');
+  el.style.display='block';
+  let html=result;
+  ['PIPELINE SUMMARY','PRIORITY ACTION','TOP ROLE','UPCOMING INTERVIEWS','FOLLOW-UPS DUE','TRACKER UPDATES NEEDED'].forEach(s=>{html=html.replace(new RegExp(s+':?','g'),`<span class="brief-section-head">● ${s}</span>`);});
+  html=html.replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>');
+  document.getElementById('brief-content').innerHTML=html;
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function renderAll(){
+  if(!appData)return;
+  const p=(appData.pipeline||[]).slice(1).filter(r=>r[0]);
+  const i=(appData.interviews||[]).slice(1).filter(r=>r[0]);
+  const c=(appData.contacts||[]).slice(1).filter(r=>r[1]);
+  document.getElementById('m-total').textContent=p.length;
+  document.getElementById('m-strong').textContent=p.filter(r=>parseInt(r[11])>=80).length;
+  document.getElementById('m-active').textContent=p.filter(r=>r[13]&&!['Tracking','Rejected','Withdrawn','Offer received'].includes(r[13])).length;
+  document.getElementById('m-interviews').textContent=i.length;
+  renderPipe(p,'dashboard-pipeline');renderPipe(p,'pipeline-cards');
+  const iEl=document.getElementById('interview-cards');
+  if(iEl)iEl.innerHTML=i.length===0?'<div class="empty">No interviews logged yet.</div>':i.map(row=>{const st=row[2]||'';const sc=STATUS_COLORS[st]||STATUS_COLORS['Tracking'];return`<div class="card"><div class="card-header"><div><div class="card-title">${esc(row[1])}</div><div class="card-sub">${esc(row[6]||'')}${row[7]?' · '+esc(row[7]):''}</div><div class="card-meta">${esc(row[3]||'')}${row[4]?' · '+esc(row[4])+' mins':''}${row[5]?' · '+esc(row[5]):''}</div></div><span class="pill" style="background:${sc.bg};color:${sc.c};flex-shrink:0">${esc(st)}</span></div>${row[9]?`<div style="font-size:12px;color:var(--ink2);line-height:1.6;margin-bottom:10px">${esc(row[9])}</div>`:''}<div class="tags">${row[10]?`<span class="tag">Prep: ${esc(row[10])}</span>`:''}${row[16]?`<span class="tag">Follow-up: ${esc(row[16])}</span>`:''}${row[18]?`<span class="tag">Debrief: ${esc(row[18])}</span>`:''}${row[19]?`<span class="tag">Outcome: ${esc(row[19])}</span>`:''}</div></div>`;}).join('');
+  const cEl=document.getElementById('contact-cards');
+  if(cEl)cEl.innerHTML=c.length===0?'<div class="empty">No contacts yet.</div>':c.map(row=>`<div class="card"><div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:8px"><div class="contact-avatar">${initials(row[2])}</div><div style="flex:1"><div class="card-title" style="font-size:14px">${esc(row[2]||'')}</div><div class="card-sub">${esc(row[3]||'')}${row[1]?' · '+esc(row[1]):''}</div></div><span class="pill" style="background:#EEEDFE;color:#3C3489;flex-shrink:0">${esc(row[5]||'')}</span></div>${row[9]?`<div style="font-size:12px;color:var(--ink2);line-height:1.6;margin-bottom:8px">${esc(row[9])}</div>`:''}${row[13]?`<div style="font-size:12px;color:var(--ink3);font-style:italic;margin-bottom:8px">${esc(row[13])}</div>`:''}<div class="tags">${row[7]?`<a href="${esc(row[7])}" target="_blank" class="tag" style="text-decoration:none;color:var(--teal)">LinkedIn ↗</a>`:''}${row[14]?`<span class="tag">Last contact: ${esc(row[14])}</span>`:''}${row[6]?`<span class="tag">Job: ${esc(row[6])}</span>`:''}</div></div>`).join('');
+}
+
+function renderPipe(rows,id){
+  const el=document.getElementById(id);if(!el)return;
+  if(rows.length===0){el.innerHTML='<div class="empty">No roles yet. Use Match Engine to add your first role.</div>';return;}
+  el.innerHTML=rows.map((row,ri)=>{
+    const st=row[13]||'';const sc=STATUS_COLORS[st]||STATUS_COLORS['Tracking'];const fit=row[11]||'';
+    const opts=STATUS_OPTS.map(o=>`<option value="${o}"${o===st?' selected':''}>${o}</option>`).join('');
+    return`<div class="card"><div class="card-header"><div style="flex:1;min-width:0;padding-right:14px"><div class="card-title">${esc(row[1])}</div><div class="card-sub">${esc(row[2])}</div><div class="card-meta">${esc(row[3]||'')}${row[6]?' · '+esc(row[6]):''}${row[8]?` · <a href="${esc(row[8])}" target="_blank" style="color:var(--teal);text-decoration:none">View ↗</a>`:''}</div></div><div class="card-right"><span class="fit-score" style="color:${fitColor(fit)}">${fit}</span><div class="fit-bar-bg"><div class="fit-bar" style="width:${fit||'0%'};background:${fitColor(fit)}"></div></div></div></div><div class="tags"><select class="status-sel" style="background:${sc.bg};color:${sc.c}" onchange="updateStatus(${ri+2},this.value)">${opts}</select>${row[4]?`<span class="tag">${esc(row[4])}</span>`:''}${row[5]?`<span class="tag">${esc(row[5])}</span>`:''}${row[6]?`<span class="tag">${esc(row[6])}</span>`:''}</div>${(row[19]||row[21]||row[22])?`<div class="info-grid">${row[19]?`<div class="info-cell"><div class="info-label">Next action</div><div class="info-value">${esc(row[19])}${row[20]?' · '+esc(row[20]):''}</div></div>`:''}${row[21]?`<div class="info-cell"><div class="info-label">Recruiter</div><div class="info-value">${esc(row[21])}</div></div>`:''}${row[22]?`<div class="info-cell"><div class="info-label">Comp</div><div class="info-value">${esc(row[22])}</div></div>`:''}</div>`:''} ${row[24]?`<div class="card-notes">${esc(row[24])}</div>`:''}</div>`;
+  }).join('');
+}
+
+async function updateStatus(row,val){
+  const r=await sheetsApi({action:'update_cell',sheet:'Job Pipeline',row,col:14,value:val});
+  if(r.status==='ok'){toast(`Status updated to "${val}"`);await loadSheet(true);}
+  else toast('Update failed: '+r.message);
+}
+
+function showView(name,el){
+  ['dashboard','match','brief','pipeline','interviews','contacts'].forEach(v=>{document.getElementById('view-'+v).style.display=v===name?'block':'none';});
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(el)el.classList.add('active');
+}
+
+loadSheet();
 </script>
 </body>
 </html>
